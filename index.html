@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LinguaQuest - A gamified language learning platform. Learn Spanish, French, German, Japanese, Korean, and English for free.">
+  <title>LinguaQuest - Gamified Language Learning</title>
+  
+  <!-- Nunito Google Font for a friendly and rounded Duolingo aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Linked Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. RESPONSIVE NAVBAR -->
+  <header class="navbar-header">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" id="nav-logo-btn">
+        <span class="logo-icon">🦉</span>
+        <span class="logo-text">LinguaQuest</span>
+      </a>
+
+      <!-- Desktop Navigation Menu (Acting as SPA Tabs) -->
+      <nav class="nav-menu" id="nav-menu">
+        <a href="#" class="nav-link active" data-target="page-home">Home</a>
+        <a href="#" class="nav-link" data-target="page-courses">Courses</a>
+        <a href="#" class="nav-link" data-target="page-practice">Practice</a>
+        <a href="#" class="nav-link" data-target="page-leaderboard">Leaderboard</a>
+        <a href="#" class="nav-link" data-target="page-reviews">Reviews</a>
+        <a href="#" class="nav-link" data-target="page-contact">Contact</a>
+      </nav>
+
+      <!-- Nav CTA Buttons -->
+      <div class="nav-actions" id="nav-actions">
+        <button class="btn btn-secondary" id="login-nav-btn">Log In</button>
+        <button class="btn btn-primary" id="signup-nav-btn">Sign Up</button>
+      </div>
+
+      <!-- Mobile Hamburger Menu Button -->
+      <button class="hamburger" id="hamburger-menu" aria-label="Toggle menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN PAGE-VIEWS WRAPPER (Only one .page-view is shown at a time) -->
+  <main class="main-content">
+
+    <!-- ==========================================
+         PAGE 0: AUTHENTICATION (Login / Signup Screen)
+         ========================================== -->
+    <div id="page-auth" class="page-view active">
+      <section class="auth-section">
+        <div class="auth-page-container">
+          <!-- Left Panel: Mascot and Welcome message -->
+          <div class="auth-mascot-panel">
+            <div class="mascot-speech-bubble">
+              <p>Hey there! Let's start our language quest! 🦉</p>
+            </div>
+            <div class="mascot-wrapper-auth">
+              <svg viewBox="0 0 100 100" class="mascot-svg" id="mascot-owl-auth">
+                <ellipse cx="40" cy="90" rx="8" ry="5" fill="#e06900" />
+                <ellipse cx="60" cy="90" rx="8" ry="5" fill="#e06900" />
+                <ellipse cx="40" cy="88" rx="7" ry="4" fill="#ff9600" />
+                <ellipse cx="60" cy="88" rx="7" ry="4" fill="#ff9600" />
+                <path class="owl-wing-left" d="M15,50 C8,65 14,78 22,76 C25,72 23,60 21,50 Z" fill="#46a302" />
+                <path class="owl-wing-right" d="M85,50 C92,65 86,78 78,76 C75,72 77,60 79,50 Z" fill="#46a302" />
+                <ellipse cx="50" cy="52" rx="33" ry="38" fill="#58cc02" />
+                <ellipse cx="50" cy="60" rx="20" ry="22" fill="#ffffff" />
+                <path d="M44,52 L50,58 L56,52" stroke="#a2e048" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <path d="M38,62 L50,74 L62,62" stroke="#a2e048" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <circle cx="36" cy="35" r="13" fill="#ffffff" />
+                <circle cx="64" cy="35" r="13" fill="#ffffff" />
+                <circle cx="36" cy="35" r="6.5" fill="#3c3c3c" />
+                <circle cx="64" cy="35" r="6.5" fill="#3c3c3c" />
+                <circle cx="34" cy="33" r="2" fill="#ffffff" />
+                <circle cx="62" cy="33" r="2" fill="#ffffff" />
+                <polygon points="50,42 44,50 56,50" fill="#ff9600" />
+              </svg>
+            </div>
+            <h2 class="auth-welcome-title">Welcome to LinguaQuest</h2>
+            <p class="auth-welcome-subtitle">Your journey to learning Spanish, French, German, Japanese, Korean, and English starts here.</p>
+          </div>
+
+          <!-- Right Panel: Auth forms -->
+          <div class="auth-form-panel">
+            <div class="auth-card">
+              <div class="auth-tabs">
+                <button class="tab-btn active" id="page-tab-login">Log In</button>
+                <button class="tab-btn" id="page-tab-signup">Sign Up</button>
+              </div>
+
+              <div class="auth-form-container">
+                <div class="error-banner hidden" id="page-error-banner">
+                  Please fill out all fields.
+                </div>
+
+                <!-- Login Form -->
+                <form id="page-login-form" class="auth-form">
+                  <div class="form-group">
+                    <label for="page-login-email">Email Address</label>
+                    <input type="email" id="page-login-email" placeholder="user@domain.com" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="page-login-password">Password</label>
+                    <input type="password" id="page-login-password" placeholder="enter password" required>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-full btn-shadow">Log In</button>
+                </form>
+
+                <!-- Signup Form -->
+                <form id="page-signup-form" class="auth-form hidden">
+                  <div class="form-group">
+                    <label for="page-signup-name">Full Name</label>
+                    <input type="text" id="page-signup-name" placeholder="John Doe" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="page-signup-email">Email Address</label>
+                    <input type="email" id="page-signup-email" placeholder="example@mail.com" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="page-signup-password">Password</label>
+                    <input type="password" id="page-signup-password" placeholder="create password (min 6 characters)" required>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-full btn-shadow">Create Account</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==========================================
+         PAGE 1: HOME (Hero Landing)
+         ========================================== -->
+    <div id="page-home" class="page-view">
+      <section class="hero-section" id="hero">
+        <div class="hero-container">
+          <div class="hero-content">
+            <h1 class="hero-heading" id="hero-heading">Learn a Language for Free. <span class="highlight-text">Forever.</span></h1>
+            <p class="hero-lead">Gamified lessons, fun challenges, and a global community await you. Build your streak, earn XP, and quest your way to fluency with LinguaQuest!</p>
+            <div class="hero-buttons">
+              <button class="btn btn-primary btn-large btn-shadow" id="hero-start-btn">Start Learning</button>
+              <button class="btn btn-outline btn-large" id="hero-quiz-btn">Take a Quick Quiz</button>
+            </div>
+            
+            <!-- User Profile Details Display Card -->
+            <div class="hero-profile-card hidden" id="hero-profile-card">
+              <div class="profile-card-header">
+                <span class="profile-avatar">🦉</span>
+                <div class="profile-meta">
+                  <h3 id="profile-name">Alex Miller</h3>
+                  <span id="profile-email">alex@example.com</span>
+                </div>
+              </div>
+              <div class="profile-stats-grid">
+                <div class="profile-stat">
+                  <span class="stat-lbl">Streak</span>
+                  <span class="stat-val" id="profile-streak">🔥 3 Days</span>
+                </div>
+                <div class="profile-stat">
+                  <span class="stat-lbl">XP Points</span>
+                  <span class="stat-val" id="profile-xp">⚡ 120 XP</span>
+                </div>
+                <div class="profile-stat">
+                  <span class="stat-lbl">League Rank</span>
+                  <span class="stat-val">🥇 1st Place</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right-side Owl Mascot Illustration -->
+          <div class="hero-mascot-container">
+            <div class="sparkle sparkle-1">✦</div>
+            <div class="sparkle sparkle-2">✦</div>
+            <div class="mascot-wrapper">
+              <svg viewBox="0 0 100 100" class="mascot-svg" id="mascot-owl">
+                <ellipse cx="40" cy="90" rx="8" ry="5" fill="#e06900" />
+                <ellipse cx="60" cy="90" rx="8" ry="5" fill="#e06900" />
+                <ellipse cx="40" cy="88" rx="7" ry="4" fill="#ff9600" />
+                <ellipse cx="60" cy="88" rx="7" ry="4" fill="#ff9600" />
+                <path class="owl-wing-left" d="M15,50 C8,65 14,78 22,76 C25,72 23,60 21,50 Z" fill="#46a302" />
+                <path class="owl-wing-right" d="M85,50 C92,65 86,78 78,76 C75,72 77,60 79,50 Z" fill="#46a302" />
+                <ellipse cx="50" cy="52" rx="33" ry="38" fill="#58cc02" />
+                <ellipse cx="50" cy="60" rx="20" ry="22" fill="#ffffff" />
+                <path d="M44,52 L50,58 L56,52" stroke="#a2e048" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <path d="M38,62 L50,74 L62,62" stroke="#a2e048" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <circle cx="36" cy="35" r="13" fill="#ffffff" />
+                <circle cx="64" cy="35" r="13" fill="#ffffff" />
+                <circle cx="36" cy="35" r="6.5" fill="#3c3c3c" />
+                <circle cx="64" cy="35" r="6.5" fill="#3c3c3c" />
+                <circle cx="34" cy="33" r="2" fill="#ffffff" />
+                <circle cx="62" cy="33" r="2" fill="#ffffff" />
+                <polygon points="50,42 44,50 56,50" fill="#ff9600" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mini Feature Highlights on Home Page -->
+      <section class="features-highlights">
+        <div class="section-container">
+          <div class="features-grid">
+            <div class="feature-box">
+              <span class="feature-emoji">🎮</span>
+              <h3>Gamified Fun</h3>
+              <p>Earn points, level up, and complete challenges while learning real-world communication.</p>
+            </div>
+            <div class="feature-box">
+              <span class="feature-emoji">⚡</span>
+              <h3>Bite-Sized Lessons</h3>
+              <p>Our courses fit your schedule. Learn in just 5-10 minutes a day, anytime, anywhere.</p>
+            </div>
+            <div class="feature-box">
+              <span class="feature-emoji">📈</span>
+              <h3>Proven Efficacy</h3>
+              <p>Our structured quizzes and streak trackers are scientifically proven to build lasting habits.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==========================================
+         PAGE 2: COURSES
+         ========================================== -->
+    <div id="page-courses" class="page-view">
+      <section class="courses-section">
+        <div class="section-container">
+          <h2 class="section-title">Choose Your Language Quest</h2>
+          <p class="section-subtitle">Select a course to load your practice quiz. Your score and streak will count toward the league rankings!</p>
+          
+          <div class="courses-grid">
+            <!-- Spanish -->
+            <div class="course-card" data-lang="spanish">
+              <div class="flag-icon">🇪🇸</div>
+              <h3 class="course-name">Spanish</h3>
+              <p class="course-desc">Learn the language of fiesta, history, and vibrant cultures. Perfect for beginners.</p>
+              <button class="btn btn-primary course-start-btn">Start Course</button>
+            </div>
+
+            <!-- French -->
+            <div class="course-card" data-lang="french">
+              <div class="flag-icon">🇫🇷</div>
+              <h3 class="course-name">French</h3>
+              <p class="course-desc">Master the beautiful sounds, poetry, and cuisine terminology of France.</p>
+              <button class="btn btn-primary course-start-btn">Start Course</button>
+            </div>
+
+            <!-- German -->
+            <div class="course-card" data-lang="german">
+              <div class="flag-icon">🇩🇪</div>
+              <h3 class="course-name">German</h3>
+              <p class="course-desc">Crack the logical, compound-filled language of engineering and philosophy.</p>
+              <button class="btn btn-primary course-start-btn">Start Course</button>
+            </div>
+
+            <!-- Japanese -->
+            <div class="course-card" data-lang="japanese">
+              <div class="flag-icon">🇯🇵</div>
+              <h3 class="course-name">Japanese</h3>
+              <p class="course-desc">Dive into hiragana, katakana, and kanji. Excellent for travel and anime lovers.</p>
+              <button class="btn btn-primary course-start-btn">Start Course</button>
+            </div>
+
+            <!-- Korean -->
+            <div class="course-card" data-lang="korean">
+              <div class="flag-icon">🇰🇷</div>
+              <h3 class="course-name">Korean</h3>
+              <p class="course-desc">Learn the scientific Hangul alphabet and speak with K-Pop/K-Drama confidence.</p>
+              <button class="btn btn-primary course-start-btn">Start Course</button>
+            </div>
+
+            <!-- English -->
+            <div class="course-card" data-lang="english">
+              <div class="flag-icon">🇺🇸</div>
+              <h3 class="course-name">English</h3>
+              <p class="course-desc">Boost your grammar and vocabulary for professional global communication.</p>
+              <button class="btn btn-primary course-start-btn">Start Course</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==========================================
+         PAGE 3: PRACTICE (Progress & Quizzes)
+         ========================================== -->
+    <div id="page-practice" class="page-view">
+      <!-- Daily Tracker Info -->
+      <section class="progress-section">
+        <div class="section-container">
+          <div class="progress-card">
+            <h2 class="progress-title">Your Progress Tracker</h2>
+            
+            <div class="stats-row">
+              <div class="stat-box">
+                <span class="stat-icon">🔥</span>
+                <div class="stat-details">
+                  <span class="stat-value" id="streak-count">3</span>
+                  <span class="stat-label">Day Streak</span>
+                </div>
+              </div>
+              <div class="stat-box">
+                <span class="stat-icon">⚡</span>
+                <div class="stat-details">
+                  <span class="stat-value" id="xp-count">120</span>
+                  <span class="stat-label">Total XP</span>
+                </div>
+              </div>
+              <div class="stat-box">
+                <span class="stat-icon">🏆</span>
+                <div class="stat-details">
+                  <span class="stat-value" id="lessons-count">8</span>
+                  <span class="stat-label">Lessons Done</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="progress-bar-container">
+              <div class="progress-bar-header">
+                <span>Daily Goal (150 XP)</span>
+                <span id="progress-percentage">80%</span>
+              </div>
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="progress-bar-fill" style="width: 80%;"></div>
+              </div>
+            </div>
+            
+            <p class="progress-encouragement">💡 <strong>Tip:</strong> Attempt quiz challenges below to earn +10 XP per correct answer!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quiz Arena -->
+      <section class="quiz-section">
+        <div class="section-container">
+          <h2 class="section-title">Practice Quiz Arena</h2>
+          <p class="section-subtitle" id="quiz-selected-title">Current Language: <span id="active-quiz-lang">Spanish 🇪🇸</span></p>
+          
+          <div class="quiz-card" id="quiz-card">
+            <div class="quiz-header">
+              <span class="quiz-badge" id="quiz-lang-badge">Spanish Quiz</span>
+              <span class="quiz-score">Score: <strong id="quiz-score-val">0</strong> / 5</span>
+            </div>
+
+            <div class="quiz-progress-track">
+              <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 0%;"></div>
+            </div>
+
+            <!-- Quiz Question Content -->
+            <div class="quiz-question-container">
+              <h3 class="quiz-question" id="quiz-question">Loading question...</h3>
+              
+              <div class="quiz-options" id="quiz-options">
+                <!-- Renders dynamically -->
+              </div>
+            </div>
+
+            <!-- Quiz Feedback panel -->
+            <div class="quiz-feedback hidden" id="quiz-feedback">
+              <div class="feedback-content">
+                <span class="feedback-icon" id="feedback-icon">🎉</span>
+                <span class="feedback-message" id="feedback-message">Correct!</span>
+              </div>
+              <button class="btn btn-primary" id="next-question-btn">Next Question</button>
+            </div>
+
+            <!-- Summary panel -->
+            <div class="quiz-summary hidden" id="quiz-summary">
+              <span class="summary-emoji">🎓</span>
+              <h3 class="summary-title">Quiz Completed!</h3>
+              <p class="summary-text" id="quiz-summary-text">You earned +30 XP completion bonus!</p>
+              <button class="btn btn-primary btn-shadow" id="restart-quiz-btn">Restart Quiz</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==========================================
+         PAGE 4: LEADERBOARD
+         ========================================== -->
+    <div id="page-leaderboard" class="page-view">
+      <section class="leaderboard-section">
+        <div class="section-container">
+          <h2 class="section-title">Emerald League Leaderboard</h2>
+          <p class="section-subtitle">Climb the ranks by earning XP in your language practice quizzes!</p>
+          
+          <div class="leaderboard-card">
+            <div class="leaderboard-header">
+              <span>Rank</span>
+              <span>Learner</span>
+              <span>XP Points</span>
+            </div>
+            
+            <ul class="leaderboard-list" id="leaderboard-list">
+              <li class="leaderboard-item rank-1">
+                <span class="rank-num">🥇 1</span>
+                <div class="user-info">
+                  <span class="user-avatar-small">🦊</span>
+                  <span class="user-name" id="leaderboard-user-name">Alex Miller (You)</span>
+                </div>
+                <span class="xp-badge" id="leaderboard-user-xp">1,240 XP</span>
+              </li>
+              
+              <li class="leaderboard-item rank-2">
+                <span class="rank-num">🥈 2</span>
+                <div class="user-info">
+                  <span class="user-avatar-small">🐼</span>
+                  <span class="user-name">Yuki Sato</span>
+                </div>
+                <span class="xp-badge">1,180 XP</span>
+              </li>
+
+              <li class="leaderboard-item rank-3">
+                <span class="rank-num">🥉 3</span>
+                <div class="user-info">
+                  <span class="user-avatar-small">🐨</span>
+                  <span class="user-name">Sarah Connor</span>
+                </div>
+                <span class="xp-badge">1,020 XP</span>
+              </li>
+
+              <li class="leaderboard-item">
+                <span class="rank-num">4</span>
+                <div class="user-info">
+                  <span class="user-avatar-small">🐯</span>
+                  <span class="user-name">David Kim</span>
+                </div>
+                <span class="xp-badge">980 XP</span>
+              </li>
+
+              <li class="leaderboard-item">
+                <span class="rank-num">5</span>
+                <div class="user-info">
+                  <span class="user-avatar-small">🦁</span>
+                  <span class="user-name">Sophia Dupont</span>
+                </div>
+                <span class="xp-badge">870 XP</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==========================================
+         PAGE 5: REVIEWS (Testimonials)
+         ========================================== -->
+    <div id="page-reviews" class="page-view">
+      <section class="testimonials-section">
+        <div class="section-container">
+          <h2 class="section-title">What Our Questors Say</h2>
+          <p class="section-subtitle">Empowering learners globally. Check out these reviews from our community.</p>
+          
+          <div class="testimonials-grid">
+            <div class="review-card">
+              <div class="review-stars">⭐⭐⭐⭐⭐</div>
+              <p class="review-text">"I love the game elements in LinguaQuest! Keeping my 30-day streak alive motivates me more than any classroom language course ever did."</p>
+              <div class="reviewer-profile">
+                <span class="reviewer-avatar">🦄</span>
+                <div class="reviewer-info">
+                  <h4 class="reviewer-name">Emily Watson</h4>
+                  <span class="reviewer-role">Learning Spanish</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-stars">⭐⭐⭐⭐⭐</div>
+              <p class="review-text">"The quiz section is simple but incredibly effective. Getting immediate correct/wrong feedback really helps lock in the vocabulary!"</p>
+              <div class="reviewer-profile">
+                <span class="reviewer-avatar">🦁</span>
+                <div class="reviewer-info">
+                  <h4 class="reviewer-name">Marcus Vance</h4>
+                  <span class="reviewer-role">Learning Japanese</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-stars">⭐⭐⭐⭐⭐</div>
+              <p class="review-text">"LinguaQuest is super clean and fast. As a B.Tech CSE student, I appreciate how responsive the design is on my phone during my commutes."</p>
+              <div class="reviewer-profile">
+                <span class="reviewer-avatar">🐱</span>
+                <div class="reviewer-info">
+                  <h4 class="reviewer-name">Arnav Sharma</h4>
+                  <span class="reviewer-role">Learning French</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==========================================
+         PAGE 6: CONTACT
+         ========================================== -->
+    <div id="page-contact" class="page-view">
+      <section class="contact-section">
+        <div class="section-container">
+          <h2 class="section-title">Contact & Support</h2>
+          <p class="section-subtitle">Have questions or want to submit feedback? Send us a message!</p>
+          
+          <div class="contact-card">
+            <div class="contact-info-panel">
+              <h3>Get In Touch</h3>
+              <p>We'd love to hear how LinguaQuest is helping you on your language journey.</p>
+              <div class="contact-details-list">
+                <p>📧 Email: <a href="mailto:support@linguaquest.edu">support@linguaquest.edu</a></p>
+                <p>📞 Phone: +1 (555) 123-4567</p>
+                <p>📍 Location: B.Tech Campus, Dept of Computer Science & Engineering</p>
+              </div>
+            </div>
+            
+            <form class="contact-form" id="contact-form-el">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-name">Name</label>
+                  <input type="text" id="contact-name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                  <label for="contact-email">Email</label>
+                  <input type="email" id="contact-email" placeholder="john@example.com" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="contact-subject">Subject</label>
+                <input type="text" id="contact-subject" placeholder="General Inquiry" required>
+              </div>
+              <div class="form-group">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" rows="5" placeholder="Write your message here..." style="width: 100%; border-radius: 16px; border: 2px solid var(--border-color); padding: 12px 16px; font-weight: 600; outline: none;" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-shadow" style="width: 200px;">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- (Auth forms moved to dedicated full-screen page view #page-auth) -->
+
+  <!-- Animated Success Toast Notification -->
+  <div class="toast-notification hidden" id="toast-notify">
+    <span class="toast-icon">🚀</span>
+    <span class="toast-message" id="toast-message">Action Successful!</span>
+  </div>
+
+  <!-- 9. FOOTER -->
+  <footer class="footer-section">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="footer-logo">🦉 LinguaQuest</div>
+        <p class="footer-about">LinguaQuest is a gamified education platform dedicated to making language learning fun, bite-sized, and accessible to everyone around the globe.</p>
+      </div>
+      
+      <div class="footer-links">
+        <h4>Explore</h4>
+        <a href="#" class="footer-nav-link" data-target="page-home">Home</a>
+        <a href="#" class="footer-nav-link" data-target="page-courses">Courses</a>
+        <a href="#" class="footer-nav-link" data-target="page-practice">Practice</a>
+        <a href="#" class="footer-nav-link" data-target="page-leaderboard">Leaderboard</a>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p>📧 Email: <a href="mailto:support@linguaquest.edu">support@linguaquest.edu</a></p>
+        <p>📍 Location: CSE Dept, B.Tech Campus</p>
+      </div>
+
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#" class="social-icon">📘</a>
+          <a href="#" class="social-icon">🐦</a>
+          <a href="#" class="social-icon">📸</a>
+          <a href="#" class="social-icon">💼</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 LinguaQuest Inc. All rights reserved. | Created for B.Tech CSE Assignment</p>
+    </div>
+  </footer>
+
+  <!-- Linked JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
